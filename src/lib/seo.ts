@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 import { BUNDLED_PACKAGES, SERVICE_CATEGORIES } from '../data/xmaxCatalogue';
 
+const CANONICAL_SITE_ORIGIN = 'https://xdotmax.pages.dev';
+
 export function getSiteOrigin(): string {
-  const raw = process.env.APP_URL || '';
+  const raw = process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || '';
   if (raw && raw.startsWith('http') && !raw.includes('MY_APP_URL')) {
     return raw.replace(/\/+$/, '');
   }
-  return 'https://xmax.agency';
+  return CANONICAL_SITE_ORIGIN;
 }
 
 export function buildRouteMetadata(params: {
